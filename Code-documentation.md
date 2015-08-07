@@ -53,6 +53,14 @@ To prevent this, we backup the bundle storage in all the local storages.
   * Eclipse specific: a user may not want all the projects in the workspace recorded. Therefore the plugin must ask the user at install time which projects to record
 
 * User survey: at plugin install the user is asked to complete a survey for demographic reasons (so we can characterize the developer population in our research papers). _SurveyOperation_ (and its IDE specific implementations) is responsible for deciding when and how to run the survey.
+
+* Send ALL local storage files to the server (the most precious of which are the event files)
+  * The _filesender_ project implements a CRON job that periodically sends all the local storage files to the server
+  * _FileSenderJob_ sends the files; _FileSender_ sets up the CRON job.
+
+* Delete event files older than N days
+  * In order to prevent the user workspace to grow unbounded in size, we delete old events.
+  * _DeleteOldFilesUtil_ implements this
  
 
 ## Important Code entities
