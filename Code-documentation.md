@@ -69,4 +69,4 @@ To prevent this, we backup the bundle storage in all the local storages.
   * _Installer_ - specifies what happens on plugin startup
     * _InstallerOperation_ - specifies how file syncing between the bundle and local storage is performed
     * _SurveyOperation_ - specifies how the survey is recorded
-  * _RecorderFacadeInterface_ - 
+  * _RecorderFacadeInterface_ - this facade provides the functionality of the common infrastructure (event recorder, installer operations, uninstaller, property files, workspace ID, etc) to the IDE specific code. 
