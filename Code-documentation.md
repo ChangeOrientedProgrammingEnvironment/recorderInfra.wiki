@@ -40,6 +40,7 @@ To prevent this, we backup the bundle storage in all the local storages.
  * decoupling event format, storage format, and server storage
    * the event format (currently JSON) is specified by the _ClientRecorder_
     * the storage format is specified by _ChangePersister_ and subclasses of the _FileProvider_. Currently each calendar day has an event file with all the events recorded in that day.
+ * To record new events, one has to write the new event listener, hook it up at plugin startup (see plugin entry methods), update the _Events_ enum with the new event, and implement the translation to JSON in _ClientRecorder_
 
 * Plugin update
   * each IDE implements its own update mechanism. Our plugin detects when it has been magically updated by the IDE and creates new versioned storage files to reflect the new update version (_Installer.doUpdate()_).
