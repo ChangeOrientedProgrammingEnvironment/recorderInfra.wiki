@@ -4,7 +4,7 @@
  * the plugin needs to store different kinds of files: configuration files, survey results, recorded events, program snapshots, etc
  * because of the nature of how IJ and Eclipse run, there are multiple paths where the plugin stores its files. When you open a project in IJ or a workspace in Eclipse, both IJ and Eclipse spawn a new instance of the IDE over that project / workspace. This means that both IDEs have two kinds of locations: the installation location of the IDE (where the IDE stores information relevant to all IDE instances, like common settings for all plugins) and the instance location (where the IDE stores information relevant only to a specific instance). This means that in both Eclipse and IJ plugins have two storage spaces.
 Thus, our plugin also has two storage paths: the local storage (specific to each project / workspace) and the bundle storage (common to all IDE instances). There is one bundle storage, and multiple local storages.
-     * the local storage: eventFiles, workspace properties ("config"), logs, project snapshots, projects to ignore, known projects
+     * the local storage: eventFiles, workspace properties ("config"), logs, project snapshots, projects to ignore, known projects, workspace unique ID.
      * the bundle storage: install properties ("config-install") that are global to all instances (e.g., uninstall date, FTP settings), survey responses, participant
   * since our plugin supports updates, and since the event format may change from update to update, we store version sensitive files in versioned files
   * _StorageManager_ knows how to provide the local and bundle storage, and versioned variants
@@ -44,7 +44,12 @@ To prevent this, we backup the bundle storage in all the local storages.
 * Plugin update
   * each IDE implements its own update mechanism. Our plugin detects when it has been magically updated by the IDE and creates new versioned storage files to reflect the new update version (_Installer.doUpdate()_).
 
+* Uniquely identify a workspace
+  * on the FTP server we keep the events as a flat list of workspaces (one directory per workspace). Therefore each workspace has to have a unique ID.
+  * the _RecorderFacade_ is responsible for providing the id for the current workspace.
+
 * Choose which projects to record
+  * Eclipse specific: a user may not want all the projects in the workspace recorded. Therefore the plugin must ask the user at install time which projects to record
  
 
 ## Important Code entities
@@ -59,8 +64,7 @@ To prevent this, we backup the bundle storage in all the local storages.
 * IDE agnostic interfaces
  * These interface (and abstract classes) reside in the common infrastructure repository and define common functionalities for both IDEs. Both IDEs implement these interfaces.
   * _StorageManager_: provides the IDE specific paths to the local storage, the bundle storage, and to the versioned variants of these paths (see section on plugin stored files).
-  * _Installer_
-    * _InstallerHelper_
-    * _InstallerOperation_
-    * _SurveyOperation_
-  * _RecorderFacade_
+  * _Installer_ - specifies what happens on plugin startup
+    * _InstallerOperation_ - specifies how file syncing between the bundle and local storage is performed
+    * _SurveyOperation_ - specifies how the survey is recorded
+  * _RecorderFacadeInterface_ - 
