@@ -6,21 +6,21 @@
 Thus, our plugin also has two storage paths: the local storage (specific to each project / workspace) and the bundle storage (common to all IDE instances). There is one bundle storage, and multiple local storages.
      * the local storage: eventFiles, workspace properties ("config"), logs, project snapshots, projects to ignore, known projects, workspace unique ID.
      * the bundle storage: install properties ("config-install") that are global to all instances (e.g., uninstall date, FTP settings), survey responses, user email
-  * since our plugin supports updates, and since the event format may change from update to update, we store version sensitive files in versioned files
+  * since our plugin supports updates, and since the event format may change between updates, we store version sensitive files in versioned files
   * _StorageManager_ knows how to provide the local and bundle storage, and versioned variants
 
 * File syncing between the local storage and the bundle storage
- * the user may perform activities that lead to the deletion of the plugin's files (upgrading the IDE leads to the deletion of the bundle storage, deleting or creating new projects or workspaces leads to new local storage). When this happens we do not want to redo certain tasks, like running the survey or resetting the uninstall date.
+ * the user may perform activities that lead to the deletion of the plugin's files (upgrading the IDE leads to the deletion of the bundle storage, deleting or creating new projects or workspaces leads to new local storage). When this happens we do not want to redo certain tasks, like re-running the survey or resetting the uninstall date.
 To prevent this, we backup the bundle storage in all the local storages. 
  * we also use the backup mechanism to detect new installations (when the bundle storage files do not exist anywhere) and perform installation specific tasks (e.g., running the survey).
- * the policy for backup is implemented in _Installer_ and _InstallerOperation_
+ * _Installer_ and _InstallerOperation_ control how file syncing is performed.
 
 * Uninstall
- * plugin must stop recording after a certain amount of time
+ * the plugin must stop recording after a certain amount of time
  * _Uninstaller_ is responsible for knowing when the plugin should shut down. The uninstall date is set at plugin installation
 
 * Snapshots
- * we need to snapshot the entire project on certain key moments:
+ * we need to snapshot the entire project at certain key moments:
    * Eclipse: 
      * recording an event in a previously unrecorded project
      * when the IDE is closed
@@ -34,13 +34,13 @@ To prevent this, we backup the bundle storage in all the local storages.
    * if there is a recording error that would cause spurious replay, snapshotting at regular intervals reduces the section length of bad recordings
 
 * Event recording
- * overall picture: Multiple IDE specific listeners are subscribed at plugin startup. Each event listener records the event via the IDE agnostic _ClientRecorder_.
+ * overall picture: Multiple IDE specific event listeners are subscribed to event sources at plugin startup. Each event listener records the event via the IDE agnostic _ClientRecorder_.
  * recorded events
    * The _Events_ enum contains all the events the plugin is currently recording
  * decoupling event format, storage format, and server storage
    * the event format (currently JSON) is specified by the _ClientRecorder_
     * the storage format is specified by _ChangePersister_ and subclasses of the _FileProvider_. Currently each calendar day has an event file with all the events recorded in that day.
- * To record new events, one has to write the new event listener, hook it up at plugin startup (see plugin entry methods), update the _Events_ enum with the new event, and implement the translation to JSON in _ClientRecorder_
+ * To implement new events, one has to write the new event listener, hook it up to the event source at plugin startup (see plugin entry methods), update the _Events_ enum with the new event, and implement the translation to JSON in _ClientRecorder_. Last, the new event listener needs to call the _ClientRecorder_ after each event.
 
 * Plugin update
   * each IDE implements its own update mechanism. Our plugin detects when it has been magically updated by the IDE and creates new versioned storage files to reflect the new update version (_Installer.doUpdate()_).
