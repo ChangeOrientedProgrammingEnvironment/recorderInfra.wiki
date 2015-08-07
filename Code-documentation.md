@@ -3,14 +3,17 @@
 * Plugin specific files
  * the plugin needs to store different kinds of files: configuration files, survey results, recorded events, program snapshots, etc
  * because of the nature of how IJ and Eclipse run, there are multiple paths where the plugin stores its files. When you open a project in IJ or a workspace in Eclipse, both IJ and Eclipse spawn a new instance of the IDE over that project / workspace. This means that both IDEs have two kinds of locations: the installation location of the IDE (where the IDE stores information relevant to all IDE instances, like common settings for all plugins) and the instance location (where the IDE stores information relevant only to a specific instance). This means that in both Eclipse and IJ plugins have two storage spaces.
-Thus, our plugin also has two storage paths: the local storage (specific to each project / workspace) and the bundle storage (common to all IDE instances)
-     * the local storage: eventFiles, workspace properties ("config"), logs, project snapshots, projects to ignore, known projects, survey, email
-     * the bundle storage: install properties ("config-install") that are global to all instances (e.g., uninstall date, FTP settings)
+Thus, our plugin also has two storage paths: the local storage (specific to each project / workspace) and the bundle storage (common to all IDE instances). There is one bundle storage, and multiple local storages.
+     * the local storage: eventFiles, workspace properties ("config"), logs, project snapshots, projects to ignore, known projects
+     * the bundle storage: install properties ("config-install") that are global to all instances (e.g., uninstall date, FTP settings), survey responses, participant
   * since our plugin supports updates, and since the event format may change from update to update, we store version sensitive files in versioned files
   * _StorageManager_ knows how to provide the local and bundle storage, and versioned variants
 
 * File syncing between the local storage and the bundle storage
- * We have
+ * the user may perform activities that lead to the deletion of the plugin's files (upgrading the IDE leads to the deletion of the bundle storage, deleting or creating new projects or workspaces leads to new local storage). When this happens we do not want to redo certain tasks, like running the survey or resetting the uninstall date.
+To prevent this, we backup the bundle storage in all the local storages. 
+ * we also use the backup mechanism to detect new installations (when the bundle storage files do not exist anywhere) and perform installation specific tasks (e.g., running the survey).
+ * the policy for backup is implemented in _Installer_ and _InstallerOperation_
 
 * Uninstall
  * plugin must stop recording after a certain amount of time
