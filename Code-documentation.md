@@ -17,8 +17,18 @@ To prevent this, we backup the bundle storage in all the local storages.
 
 * Uninstall
  * plugin must stop recording after a certain amount of time
+ * _Uninstaller_ is responsible for knowing when the plugin should shut down. The uninstall date is set at plugin installation
 
 * Snapshots
+ * we need to snapshot the entire project on certain key moments:
+   * Eclipse: 
+     * recording an event in a previously unrecorded project
+     * when the IDE is closed
+     * when plugin is updated
+   * IJ: 
+ * snapshotting is useful for:
+   * it allows us to build the entire recorded project after any change
+   * if there is a recording error that would cause spurious replay, snapshotting at regular intervals reduces the section length of bad recordings
 
 * Event recording
  * overall picture
