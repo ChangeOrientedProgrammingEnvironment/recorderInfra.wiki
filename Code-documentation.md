@@ -58,6 +58,7 @@ To prevent this, we backup the bundle storage in all the local storages.
 
 * Entry methods (main methods)
  * These are methods where the control flow of the plugin starts. It's good to read them to get a sense of how all the supported use cases are instantiated. Reading both Eclipse and IJ entry methods gives you a good sense of the common concepts
+  * They instantiate the common infrastructure, perform install / update / uninstall operations, snapshot the workspace, and if all goes well, instantiate and hook up all the event listeners.
   * IntelliJ: recording is performed on a per project basis (an opened instance of IJ has only one project)
     * entry point: _COPEComponent.projectOpened()_
   * Eclipse: recording is performed on a per workspace basis (an opened instance of Eclipse has multiple projects)
