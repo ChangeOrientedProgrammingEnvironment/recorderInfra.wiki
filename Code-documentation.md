@@ -50,6 +50,8 @@ To prevent this, we backup the bundle storage in all the local storages.
 
 * Choose which projects to record
   * Eclipse specific: a user may not want all the projects in the workspace recorded. Therefore the plugin must ask the user at install time which projects to record
+
+* User survey: at plugin install the user is asked to complete a survey for demographic reasons (so we can characterize the developer population in our research papers). _SurveyOperation_ (and its IDE specific implementations) is responsible for deciding when and how to run the survey.
  
 
 ## Important Code entities
