@@ -34,9 +34,12 @@ To prevent this, we backup the bundle storage in all the local storages.
    * if there is a recording error that would cause spurious replay, snapshotting at regular intervals reduces the section length of bad recordings
 
 * Event recording
- * overall picture
+ * overall picture: Multiple IDE specific listeners are subscribed at plugin startup. Each event listener records the event via the IDE agnostic _ClientRecorder_.
  * recorded events
+   * The _Events_ enum contains all the events the plugin is currently recording
  * decoupling event format, storage format, and server storage
+   * the event format (currently JSON) is specific by the _ClientRecorder_
+   * the storage format is specified by _ChangePersister_ and subclasses of the _FileProvider_. Currently each calendar day has an event file with all the events recorded in that day.
 
 * Plugin update
 
