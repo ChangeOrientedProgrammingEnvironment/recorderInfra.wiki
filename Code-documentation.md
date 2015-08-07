@@ -5,7 +5,7 @@
  * because of the nature of how IJ and Eclipse run, there are multiple paths where the plugin stores its files. When you open a project in IJ or a workspace in Eclipse, both IJ and Eclipse spawn a new instance of the IDE over that project / workspace. This means that both IDEs have two kinds of locations: the installation location of the IDE (where the IDE stores information relevant to all IDE instances, like common settings for all plugins) and the instance location (where the IDE stores information relevant only to a specific instance). This means that in both Eclipse and IJ, plugins have two storage spaces.
 Thus, our plugin also has two storage paths: the local storage (specific to each project / workspace) and the bundle storage (common to all IDE instances). There is one bundle storage, and multiple local storages.
      * the local storage: eventFiles, workspace properties ("config"), logs, project snapshots, projects to ignore, known projects, workspace unique ID.
-     * the bundle storage: install properties ("config-install") that are global to all instances (e.g., uninstall date, FTP settings), survey responses, participant
+     * the bundle storage: install properties ("config-install") that are global to all instances (e.g., uninstall date, FTP settings), survey responses, user email
   * since our plugin supports updates, and since the event format may change from update to update, we store version sensitive files in versioned files
   * _StorageManager_ knows how to provide the local and bundle storage, and versioned variants
 
