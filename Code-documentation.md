@@ -41,3 +41,4 @@ Thus, our plugin also has two storage paths: the local storage (specific to each
     * _InstallerOperation_
     * _SurveyOperation_
   * _RecorderFacade_
+  * _ChangePersister_
