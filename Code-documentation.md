@@ -26,6 +26,10 @@ To prevent this, we backup the bundle storage in all the local storages.
      * when the IDE is closed
      * when plugin is updated
    * IJ: 
+     * when the plugin is first started
+     * when the IDE is closed
+     * when the plugin is update
+
  * snapshotting is useful for:
    * it allows us to build the entire recorded project after any change
    * if there is a recording error that would cause spurious replay, snapshotting at regular intervals reduces the section length of bad recordings
