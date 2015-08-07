@@ -1,3 +1,12 @@
+## Features
+
+* Plugin stored files
+ * the plugin needs to store different kinds of files: configuration files, survey results, recorded events, program snapshots, etc
+ * because of the nature of how IJ and Eclipse run, there are multiple paths where the plugin stores its files. When you open a project in IJ or a workspace in Eclipse, both IJ and Eclipse spawn a new instance of the IDE over that project / workspace. This means that both IDEs have two kinds of locations: the installation location of the IDE (where the IDE stores information relevant to all IDE instances, like common settings for all plugins) and the instance location (where the IDE stores information relevant only to a specific instance). This means that in both Eclipse and IJ plugins have two storage spaces.
+
+* Uninstallation
+ * plugin must stop recording after a certain amount of time
+
 ## Important Code entities
 
 * Entry methods (main methods)
@@ -6,11 +15,6 @@
     * entry point: _COPEComponent.projectOpened()_
   * Eclipse: recording is performed on a per workspace basis (an opened instance of Eclipse has multiple projects)
     * entry point: _COPEPlugin.start()_ which then calls _StartPluginUIJob.runInUIThread()_
-
-## Features
-
-* Plugin stored files
- * when you open a project in IJ or a workspace in Eclipse, both IJ and Eclipse spawn a new instance of the IDE over that project / workspace. This means that both IDEs have two kinds of locations: the installation location of the IDE (where the IDE stores information )
-
-* Uninstallation
- * plugin must stop recording after a certain amount of time
+* IDE agnostic interfaces
+ * These interface (and abstract classes) reside in the common infrastructure repository and define common functionalities for both IDEs. Both IDEs implement these interfaces.
+  * _StorageManager_: provides the IDE specific paths to the local storage, the bundle storage, and to the versioned variants of these paths (see section on plugin stored files).
